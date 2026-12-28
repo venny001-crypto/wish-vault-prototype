@@ -112,7 +112,7 @@ footer{position:fixed;bottom:1vh;left:0;right:0;text-align:center;font-size:11px
 <footer>Hypothetical figures for PMx 2027 Round 1 only. Not forecasts, guarantees or investment advice. The Dead Poets · TAPMI Bengaluru · IIT Guwahati PMx 2027</footer>
 
 <script>
-const S={};let hist=[],cur=null,guide={who:"Prodigy Sibling",voice:"Girl",name:"Didi"};
+const S={};let hist=[],cur=null,guide={who:"Smart Sibling",voice:"Girl",name:"Didi"};
 const say=t=>`<div class="card b"><div class="lbl">${guide.name} · your Guide</div><div style="margin-top:.3em">${t}</div></div>`;
 const go=(id,push=true)=>{if(push&&cur)hist.push(cur);cur=id;const s=S[id];document.getElementById('ttl').textContent=s.t;document.getElementById('screen').innerHTML=s.h();document.getElementById('screen').scrollTop=0;document.getElementById('back').style.visibility=hist.length?'visible':'hidden';};
 const goBack=()=>{if(hist.length)go(hist.pop(),false)};
@@ -134,7 +134,7 @@ ${say("Nothing to do this month. Your SIP went in on the 5th.")}
 
 S.guide={t:"Pick your Guide",h:()=>`
 <div class="h">Who should talk to you?</div><div class="sub">Same rules for every Guide. Only the tone changes.</div>
-${[["Friend","Chill and honest","#4F8EF7"],["Prodigy Sibling","Smart, a bit cheeky","#FF6619"],["Coach","Firm, keeps you on plan","#FFB14A"]].map(g=>`<div class="card opt ${guide.who===g[0]?'g':''}" onclick="guide.who='${g[0]}';go('guide',false)"><div class="dot" style="background:${g[2]}">${g[0][0]}</div><div><b>${g[0]}</b><div class="lbl">${g[1]}</div></div></div>`).join('')}
+${[["Smart Friend","Chill and honest","#4F8EF7"],["Smart Sibling","Smart, a bit cheeky","#FF6619"],["Smart Coach","Firm, keeps you on plan","#FFB14A"]].map(g=>`<div class="card opt ${guide.who===g[0]?'g':''}" onclick="guide.who='${g[0]}';go('guide',false)"><div class="dot" style="background:${g[2]}">${g[0][0]}</div><div><b>${g[0]}</b><div class="lbl">${g[1]}</div></div></div>`).join('')}
 <div class="lbl" style="margin:.4em 0">Voice</div>${["Girl","Boy"].map(v=>`<span class="pill ${guide.voice===v?'on':''}" onclick="guide.voice='${v}';go('guide',false)">${v}</span>`).join('')}
 <div class="lbl" style="margin:.6em 0 .3em">Name your Guide</div><input class="input" value="${guide.name}" oninput="guide.name=this.value||'Guide'">
 <button class="btn" onclick="toast('Meet ${guide.who}');go('goal')">Meet my Guide</button>`};
