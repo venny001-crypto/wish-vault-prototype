@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wish Vault prototype</title>
+<style>
+body{margin:0;background:#f6efe3;font-family:Georgia,serif;display:flex;justify-content:center;padding:20px}
+.ph{width:360px;min-height:720px;background:#111;border-radius:36px;padding:22px 18px;color:#fff;box-shadow:0 10px 30px #0003;position:relative}
+.s{display:none}.s.on{display:block}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:14px 0 6px}
+p,li{font-size:14px;line-height:1.45;color:#ddd}
+.card{background:#1d1d1d;border-radius:16px;padding:14px;margin:10px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:600 15px Georgia,serif;margin:8px 0;cursor:pointer;background:#ff7a1a;color:#111}
+.ghost{background:#2a2a2a;color:#fff}
+.bar{height:12px;background:#333;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#ffc84a}
+.tag{font-size:12px;color:#ffc84a;letter-spacing:.5px}
+.big{font-size:28px;font-weight:700}
+.row{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}
+.nav{position:absolute;bottom:16px;left:18px;right:18px;display:flex;justify-content:space-around;font-size:12px;color:#888}
+.g{display:flex;gap:8px}.g button{flex:1}
+.note{font-size:12px;color:#999;margin-top:10px}
+</style></head><body>
+<div class="ph">
+
+<div class="s on" id="s1">
+<div class="tag">WISH VAULT · GROWW</div>
+<h1>Save for the thing, not the market.</h1>
+<p>Tell us what you want and when. We plan around the date.</p>
+<div class="card"><div class="row"><span>Goal</span><b>Bike</b></div>
+<div class="row"><span>Price today</span><b>₹1,20,000</b></div>
+<div class="row"><span>When</span><b>24 months</b></div>
+<div class="row"><span>Saved already</span><b>₹40,000</b></div>
+<div class="row"><span>Can add monthly</span><b>₹3,000</b></div></div>
+<h2>Pick your Guide</h2>
+<div class="g"><button class="btn ghost" onclick="go(2)">Friend</button><button class="btn ghost" onclick="go(2)">Prodigy Sibling</button><button class="btn ghost" onclick="go(2)">Coach</button></div>
+<p class="note">Sample user Aarav, 23, Indore (from the case).</p>
+</div>
+
+<div class="s" id="s2">
+<div class="tag">YOUR PLAN</div>
+<h1>The bike will cost ₹1,32,300</h1>
+<p>Prices rise about 5% a year, so we plan for the price on the day you buy.</p>
+<div class="card"><div class="row"><span>₹3,000/mo in debt</span><b style="color:#ff6b5a">₹1,20,316 · short</b></div>
+<div class="row"><span>All equity (assumed 12%)</span><b style="color:#ff6b5a">₹1,26,500 · short, risky</b></div>
+<div class="row"><span>₹3,500/mo in debt</span><b style="color:#7ee08a">₹1,32,736 · on time</b></div></div>
+<p>Our advice: add ₹500 a month and keep it 100% in debt. No equity risk needed.</p>
+<button class="btn" onclick="go(3)">Start ₹3,500/month</button>
+<button class="btn ghost" onclick="go(1)">Back</button>
+</div>
+
+<div class="s" id="s3">
+<div class="tag">BUILD THE BIKE</div>
+<h1>Month 12 of 24</h1>
+<div class="big">₹84,700</div><p>of ₹1,32,300</p>
+<div class="bar"><i style="width:64%"></i></div>
+<div class="card"><div class="tag">MOMENT THAT MATTERS</div>
+<p><b>Markets just fell 15%.</b> Your goal money is 100% in debt, so nothing changed. We suggest holding steady.</p>
+<button class="btn" onclick="go(4)">See a plan change</button></div>
+</div>
+
+<div class="s" id="s4">
+<div class="tag">APPROVE A CHANGE</div>
+<h1>The bike now costs ₹1,38,600</h1>
+<p>Its price rose 10% this year, not 5%. To stay on time:</p>
+<div class="card"><div class="row"><span>Monthly SIP</span><b>₹3,500 → ₹4,025</b></div>
+<div class="row"><span>Mix</span><b>100% debt (no change)</b></div>
+<div class="row"><span>Trade-off</span><b>+₹525/mo, or buy 2 months later</b></div></div>
+<p>Why: rules engine check, inflation input. Your Guide explains; it never moves money.</p>
+<div class="g"><button class="btn" onclick="go(5)">Approve</button><button class="btn ghost" onclick="go(5)">Delay instead</button></div>
+<p class="note">Nothing moves without your tap.</p>
+</div>
+
+<div class="s" id="s5">
+<div class="tag">GOAL WRAPPED</div>
+<h1>You built the bike. 🏍️</h1>
+<p>24 months, no missed month, ₹0 in market risk.</p>
+<div class="card"><p>Badge earned: <b>Finish Line</b></p><p>Share card hides your amounts.</p></div>
+<button class="btn" onclick="go(1)">Start your next wish</button>
+<p class="note">Prototype for IIT Guwahati PMx 2027 Round 1 · The Dead Poets. All figures hypothetical, not investment advice.</p>
+</div>
+
+<div class="nav"><span>Stocks</span><span>F&amp;O</span><span>MF</span><span style="color:#ff7a1a">Vault</span></div>
+</div>
+<script>function go(n){document.querySelectorAll('.s').forEach(e=>e.classList.remove('on'));document.getElementById('s'+n).classList.add('on')}</script>
+</body></html>
