@@ -1,83 +1,252 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wish Vault prototype</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wish Vault · Prototype · The Dead Poets</title>
 <style>
-body{margin:0;background:#f6efe3;font-family:Georgia,serif;display:flex;justify-content:center;padding:20px}
-.ph{width:360px;min-height:720px;background:#111;border-radius:36px;padding:22px 18px;color:#fff;box-shadow:0 10px 30px #0003;position:relative}
-.s{display:none}.s.on{display:block}
-h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:14px 0 6px}
-p,li{font-size:14px;line-height:1.45;color:#ddd}
-.card{background:#1d1d1d;border-radius:16px;padding:14px;margin:10px 0}
-.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:600 15px Georgia,serif;margin:8px 0;cursor:pointer;background:#ff7a1a;color:#111}
-.ghost{background:#2a2a2a;color:#fff}
-.bar{height:12px;background:#333;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#ffc84a}
-.tag{font-size:12px;color:#ffc84a;letter-spacing:.5px}
-.big{font-size:28px;font-weight:700}
-.row{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}
-.nav{position:absolute;bottom:16px;left:18px;right:18px;display:flex;justify-content:space-around;font-size:12px;color:#888}
-.g{display:flex;gap:8px}.g button{flex:1}
-.note{font-size:12px;color:#999;margin-top:10px}
-</style></head><body>
-<div class="ph">
+:root{--bg:#FFFBF5;--ink:#22263A;--navy:#465089;--org:#FF6619;--amb:#FFB14A;--yel:#FFDD66;--sky:#4F8EF7;--grey:#6B7080;
+--p-bg:#0B0D10;--p-card:#16191D;--p-line:#2A2E35;--p-txt:#E8EAED;--p-sub:#8B9099;--mint:#00D09C;--red:#FF6B5E;--blue:#5367FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:grid;grid-template-columns:minmax(240px,1fr) auto minmax(280px,1.1fr);gap:clamp(16px,3vw,48px);padding:2.5vh 3vw 4.5vh;align-items:center}
+/* left */
+.left h1{font-size:clamp(28px,3.4vw,52px);color:var(--navy);line-height:1}
+.left .tag{font-style:italic;color:var(--org);font-size:clamp(14px,1.3vw,20px);margin:.6em 0 1.2em}
+.aarav{border-top:3px solid var(--org);background:#fff;padding:14px 16px}
+.aarav h3{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.aarav dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:clamp(11px,.95vw,14px)}
+.aarav dt{color:var(--grey)}.aarav dd{font-weight:bold}
+.how{font-size:clamp(11px,.9vw,13px);color:var(--grey);margin-top:14px;line-height:1.45}
+/* phone */
+.phone{height:min(91vh,880px);aspect-ratio:9/19;background:var(--p-bg);border-radius:clamp(28px,4.5vh,46px);border:3px solid #3A3F4A;box-shadow:0 20px 50px rgba(34,38,58,.25);position:relative;display:flex;flex-direction:column;overflow:hidden;font-size:clamp(10px,1.55vh,14px)}
+.notch{width:32%;height:2.4%;background:#000;border-radius:0 0 14px 14px;position:absolute;top:0;left:34%;z-index:3}
+.status{display:flex;justify-content:space-between;padding:2.2% 7% 0;color:var(--p-txt);font-size:.85em;height:4.5%}
+.topbar{display:flex;align-items:center;gap:8px;padding:2% 5%;border-bottom:1px solid var(--p-line)}
+.logo{width:1.9em;height:1.9em;border-radius:50%;background:linear-gradient(160deg,var(--blue) 50%,var(--mint) 50%)}
+.topbar .t{color:var(--p-txt);font-weight:bold;flex:1;font-size:1.05em}
+.back{color:var(--p-sub);cursor:pointer;font-size:1.3em;padding:0 4px;visibility:hidden}
+.av{width:1.9em;height:1.9em;border-radius:50%;background:#2A2E35;color:var(--p-txt);display:grid;place-items:center;font-size:.85em}
+.screen{flex:1;overflow-y:auto;padding:4% 5% 6%;color:var(--p-txt);scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.tabs{display:flex;border-top:1px solid var(--p-line);padding:2.2% 0 4%}
+.tabs div{flex:1;text-align:center;color:var(--p-sub);font-size:.8em}
+.tabs div.on{color:var(--blue);font-weight:bold}
+.tabs i{display:block;width:1.6em;height:1.6em;margin:0 auto 3px;border-radius:6px;border:2px solid currentColor}
+/* phone components */
+.h{font-size:1.35em;font-weight:bold;margin-bottom:.3em}
+.sub{color:var(--p-sub);font-size:.9em;margin-bottom:1em;line-height:1.35}
+.card{background:var(--p-card);border:1px solid var(--p-line);border-radius:14px;padding:.9em 1em;margin-bottom:.8em}
+.card.g{background:#0D2E26;border-color:#0F5C48}.card.r{background:#3A1D1B;border-color:#6B2C27}.card.a{background:#382C12;border-color:#6A5321}.card.b{background:#1D2250;border-color:#2F3A8F}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lbl{color:var(--p-sub);font-size:.82em}
+.big{font-size:1.6em;font-weight:bold}
+.up{color:var(--mint)}.dn{color:var(--red)}.og{color:var(--org)}
+.bar{height:.55em;background:#262A31;border-radius:9px;overflow:hidden;margin:.5em 0}
+.bar b{display:block;height:100%;background:var(--org);border-radius:9px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:.85em;font:bold 1em Georgia,serif;cursor:pointer;margin-top:.6em;background:var(--org);color:#fff}
+.btn.ghost{background:#262A31;color:var(--p-txt)}
+.btns{display:flex;gap:.6em}.btns .btn{flex:1}
+.pill{display:inline-block;padding:.3em .8em;border-radius:999px;background:#262A31;font-size:.8em;margin:0 .3em .4em 0;cursor:pointer;border:1px solid transparent}
+.pill.on{border-color:var(--org);color:var(--org)}
+.chip{font-size:.75em;color:var(--p-sub);font-style:italic;margin-top:.5em}
+.opt{display:flex;gap:.8em;align-items:center;cursor:pointer}
+.dot{width:2.4em;height:2.4em;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:bold}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;text-align:center}
+.grid3 .card{padding:.6em .3em;margin:0}
+.input{background:#0F1114;border:1px solid var(--p-line);border-radius:10px;padding:.7em;color:var(--p-txt);font:1em Georgia,serif;width:100%}
+.mic{width:3.4em;height:3.4em;border-radius:50%;background:var(--org);margin:.8em auto .4em;display:grid;place-items:center;color:#fff;font-weight:bold}
+ul.c{list-style:none}ul.c li{padding:.35em 0;border-bottom:1px solid var(--p-line);display:flex;justify-content:space-between}
+.wrap{background:linear-gradient(160deg,#465089,#1D2250);border-radius:18px;padding:1.4em 1em;text-align:center}
+.badge{width:4em;height:4em;border-radius:50%;background:var(--amb);margin:.8em auto;display:grid;place-items:center;color:#5A3A00;font-weight:bold;font-size:.9em}
+.toast{position:absolute;left:8%;right:8%;bottom:12%;background:var(--mint);color:#062B21;padding:.8em;border-radius:12px;font-weight:bold;text-align:center;opacity:0;transition:.3s;z-index:5;pointer-events:none}
+.toast.show{opacity:1}
+/* right */
+.right{height:91vh;display:flex;flex-direction:column;min-height:0}
+.right h2{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);border-top:3px solid var(--sky);padding-top:8px;margin-bottom:8px}
+.list{overflow-y:auto;flex:1;padding-right:6px}
+.grp{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--grey);margin:10px 0 4px}
+.f{display:flex;gap:12px;align-items:center;padding:10px 12px;background:#fff;margin-bottom:6px;border:1px solid #EADFD2;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.f:hover{background:#fff;border-color:#EADFD2}
+.f.on{background:#fff;border-color:var(--org)}
+.f b{font-size:clamp(12px,.95vw,14px);color:var(--navy);white-space:nowrap}
+.f span{font-size:clamp(10.5px,.8vw,12.5px);color:var(--grey)}
+.n{color:#fff;background:var(--org);font-weight:bold;font-size:13px;min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.walk{margin-top:12px;background:#fff;border-top:3px solid var(--org);padding:12px 14px}.walk p{font-size:clamp(12px,1vw,15px);line-height:1.4;margin:6px 0 10px}.wb{display:flex;gap:8px}.wb button{flex:1;padding:9px;border-radius:999px;border:1px solid #D9CFC2;background:#fff;font:bold 13px Georgia,serif;cursor:pointer;color:var(--navy)}.wb button.pri{background:var(--org);border-color:var(--org);color:#fff}.wb button:disabled{opacity:.4;cursor:default}
+.f b{white-space:normal}
+footer{position:fixed;bottom:1vh;left:0;right:0;text-align:center;font-size:11px;color:var(--grey)}
+@media (max-width:900px){body{grid-template-columns:1fr;overflow:auto}html,body{overflow:auto}.left,.right{display:none}}
+</style>
+</head>
+<body>
+<section class="left">
+  <h1>Wish Vault</h1>
+  <p class="tag">Save for the thing, not the market.</p>
+  <div class="aarav">
+    <h3>Aarav’s situation</h3>
+    <dl>
+      <dt>Who</dt><dd>23, sales executive, Indore</dd>
+      <dt>Salary</dt><dd>₹35,000 a month</dd>
+      <dt>Saved</dt><dd>₹40,000 for this goal</dd>
+      <dt>Can add</dt><dd>₹3,000 a month</dd>
+      <dt>Goal</dt><dd>Bike, ₹1,20,000 today</dd>
+      <dt>On the date</dt><dd>₹1,32,300 in 24 months (5% a year)</dd>
+    </dl>
+  </div>
+  <p class="how">Click any feature on the right, or tap the buttons inside the phone. Every screen runs on Aarav’s numbers from our deck. Debt fund 7%, savings 3%, equity assumed 12% for comparison only; annual compounding.</p>
+</section>
 
-<div class="s on" id="s1">
-<div class="tag">WISH VAULT · GROWW</div>
-<h1>Save for the thing, not the market.</h1>
-<p>Tell us what you want and when. We plan around the date.</p>
-<div class="card"><div class="row"><span>Goal</span><b>Bike</b></div>
-<div class="row"><span>Price today</span><b>₹1,20,000</b></div>
-<div class="row"><span>When</span><b>24 months</b></div>
-<div class="row"><span>Saved already</span><b>₹40,000</b></div>
-<div class="row"><span>Can add monthly</span><b>₹3,000</b></div></div>
-<h2>Pick your Guide</h2>
-<div class="g"><button class="btn ghost" onclick="go(2)">Friend</button><button class="btn ghost" onclick="go(2)">Prodigy Sibling</button><button class="btn ghost" onclick="go(2)">Coach</button></div>
-<p class="note">Sample user Aarav, 23, Indore (from the case).</p>
-</div>
+<main class="phone">
+  <div class="notch"></div>
+  <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+  <div class="topbar"><span class="back" id="back" onclick="goBack()">‹</span><div class="logo"></div><div class="t" id="ttl">Wish Vault</div><div class="av">AK</div></div>
+  <div class="screen" id="screen"></div>
+  <div class="tabs"><div><i></i>Stocks</div><div><i></i>F&amp;O</div><div><i></i>MF</div><div class="on"><i></i>Vault</div></div>
+  <div class="toast" id="toast"></div>
+</main>
 
-<div class="s" id="s2">
-<div class="tag">YOUR PLAN</div>
-<h1>The bike will cost ₹1,32,300</h1>
-<p>Prices rise about 5% a year, so we plan for the price on the day you buy.</p>
-<div class="card"><div class="row"><span>₹3,000/mo in debt</span><b style="color:#ff6b5a">₹1,20,316 · short</b></div>
-<div class="row"><span>All equity (assumed 12%)</span><b style="color:#ff6b5a">₹1,26,500 · short, risky</b></div>
-<div class="row"><span>₹3,500/mo in debt</span><b style="color:#7ee08a">₹1,32,736 · on time</b></div></div>
-<p>Our advice: add ₹500 a month and keep it 100% in debt. No equity risk needed.</p>
-<button class="btn" onclick="go(3)">Start ₹3,500/month</button>
-<button class="btn ghost" onclick="go(1)">Back</button>
-</div>
+<section class="right">
+  <h2>Seven features · tap one to walk through it</h2>
+  <div class="list" id="list"></div>
+</section>
+<footer>Hypothetical figures for PMx 2027 Round 1 only. Not forecasts, guarantees or investment advice. The Dead Poets · TAPMI Bengaluru · IIT Guwahati PMx 2027</footer>
 
-<div class="s" id="s3">
-<div class="tag">BUILD THE BIKE</div>
-<h1>Month 12 of 24</h1>
-<div class="big">₹84,700</div><p>of ₹1,32,300</p>
-<div class="bar"><i style="width:64%"></i></div>
-<div class="card"><div class="tag">MOMENT THAT MATTERS</div>
-<p><b>Markets just fell 15%.</b> Your goal money is 100% in debt, so nothing changed. We suggest holding steady.</p>
-<button class="btn" onclick="go(4)">See a plan change</button></div>
-</div>
+<script>
+const S={};let hist=[],cur=null,guide={who:"Prodigy Sibling",voice:"Girl",name:"Didi"};
+const say=t=>`<div class="card b"><div class="lbl">${guide.name} · your Guide</div><div style="margin-top:.3em">${t}</div></div>`;
+const go=(id,push=true)=>{if(push&&cur)hist.push(cur);cur=id;const s=S[id];document.getElementById('ttl').textContent=s.t;document.getElementById('screen').innerHTML=s.h();document.getElementById('screen').scrollTop=0;document.getElementById('back').style.visibility=hist.length?'visible':'hidden';};
+const goBack=()=>{if(hist.length)go(hist.pop(),false)};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+const bike=p=>{const o=v=>p>=v?1:.18;return `<svg viewBox="0 0 220 120" width="100%" style="max-height:9em"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="45" cy="85" r="30" stroke="#FF6619" opacity="${o(10)}"/><circle cx="175" cy="85" r="30" stroke="#FF6619" opacity="${o(25)}"/>
+<path d="M45 85 L90 40 L150 40 L175 85" stroke="#E8EAED" opacity="${o(45)}"/><path d="M90 40 L110 85 L45 85 M110 85 L150 40" stroke="#E8EAED" opacity="${o(60)}"/>
+<path d="M140 22 L170 22 L162 40" stroke="#FFB14A" opacity="${o(80)}"/><path d="M78 28 L104 28" stroke="#FFB14A" opacity="${o(95)}"/></g></svg>`};
 
-<div class="s" id="s4">
-<div class="tag">APPROVE A CHANGE</div>
-<h1>The bike now costs ₹1,38,600</h1>
-<p>Its price rose 10% this year, not 5%. To stay on time:</p>
-<div class="card"><div class="row"><span>Monthly SIP</span><b>₹3,500 → ₹4,025</b></div>
-<div class="row"><span>Mix</span><b>100% debt (no change)</b></div>
-<div class="row"><span>Trade-off</span><b>+₹525/mo, or buy 2 months later</b></div></div>
-<p>Why: rules engine check, inflation input. Your Guide explains; it never moves money.</p>
-<div class="g"><button class="btn" onclick="go(5)">Approve</button><button class="btn ghost" onclick="go(5)">Delay instead</button></div>
-<p class="note">Nothing moves without your tap.</p>
-</div>
+S.home={t:"Wish Vault",h:()=>`
+<div class="h">Hi Aarav</div><div class="sub">Month 9 of 24 · Bike goal</div>
+<div class="card"><div class="row"><span class="lbl">Bike · March 2029</span><span class="up" style="font-size:.85em">On track</span></div>
+<div class="big">₹71,400 <span class="lbl">of ₹1,32,300</span></div><div class="bar"><b style="width:54%"></b></div>
+<div class="row lbl"><span>100% debt fund · 0% equity</span><span>₹3,500/mo</span></div></div>
+<div class="card" onclick="go('build')" style="cursor:pointer"><div class="lbl">Build the Bike · 54% built</div>${bike(54)}</div>
+${say("Nothing to do this month. Your SIP went in on the 5th.")}
+<div class="grid3"><div class="card" onclick="go('raid')" style="cursor:pointer"><b class="og">Raid</b><div class="lbl">Guard</div></div><div class="card" onclick="go('tip')" style="cursor:pointer"><b class="og">Tip</b><div class="lbl">Check</div></div><div class="card" onclick="go('split')" style="cursor:pointer"><b class="og">Money</b><div class="lbl">In Split</div></div></div>
+<div class="chip">Illustrative mid-plan balance.</div>`};
 
-<div class="s" id="s5">
-<div class="tag">GOAL WRAPPED</div>
-<h1>You built the bike. 🏍️</h1>
-<p>24 months, no missed month, ₹0 in market risk.</p>
-<div class="card"><p>Badge earned: <b>Finish Line</b></p><p>Share card hides your amounts.</p></div>
-<button class="btn" onclick="go(1)">Start your next wish</button>
-<p class="note">Prototype for IIT Guwahati PMx 2027 Round 1 · The Dead Poets. All figures hypothetical, not investment advice.</p>
-</div>
+S.guide={t:"Pick your Guide",h:()=>`
+<div class="h">Who should talk to you?</div><div class="sub">Same rules for every Guide. Only the tone changes.</div>
+${[["Friend","Chill and honest","#4F8EF7"],["Prodigy Sibling","Smart, a bit cheeky","#FF6619"],["Coach","Firm, keeps you on plan","#FFB14A"]].map(g=>`<div class="card opt ${guide.who===g[0]?'g':''}" onclick="guide.who='${g[0]}';go('guide',false)"><div class="dot" style="background:${g[2]}">${g[0][0]}</div><div><b>${g[0]}</b><div class="lbl">${g[1]}</div></div></div>`).join('')}
+<div class="lbl" style="margin:.4em 0">Voice</div>${["Girl","Boy"].map(v=>`<span class="pill ${guide.voice===v?'on':''}" onclick="guide.voice='${v}';go('guide',false)">${v}</span>`).join('')}
+<div class="lbl" style="margin:.6em 0 .3em">Name your Guide</div><input class="input" value="${guide.name}" oninput="guide.name=this.value||'Guide'">
+<button class="btn" onclick="toast('Meet ${guide.who}');go('goal')">Meet my Guide</button>`};
 
-<div class="nav"><span>Stocks</span><span>F&amp;O</span><span>MF</span><span style="color:#ff7a1a">Vault</span></div>
-</div>
-<script>function go(n){document.querySelectorAll('.s').forEach(e=>e.classList.remove('on'));document.getElementById('s'+n).classList.add('on')}</script>
-</body></html>
+S.goal={t:"New goal",h:()=>`
+<div class="h">What are you saving for?</div>
+<div class="card">“Bike for 1.2 lakh in 2 years”</div><div class="mic">MIC</div><div class="lbl" style="text-align:center">Speak in Hindi, Telugu or English</div>
+<div class="card" style="margin-top:1em"><ul class="c"><li><span class="lbl">Price today</span><b>₹1,20,000</b></li><li><span class="lbl">Price rises</span><b>5% a year</b></li><li><span class="lbl">Date</span><b>24 months</b></li><li><span class="lbl">Saved</span><b>₹40,000</b></li><li style="border:0"><span class="lbl">Can add</span><b>₹3,000/mo</b></li></ul></div>
+<div class="card g"><div class="lbl">Price-locked goal</div><div class="big up">₹1,32,300</div><div class="lbl">What the bike will cost on the date. We plan for this, not today’s price.</div></div>
+<button class="btn" onclick="go('plan')">Build my plan</button>`};
+
+S.plan={t:"Starting plan",h:()=>`
+<div class="h">Can you get there without the stock market?</div><div class="sub">Target ₹1,32,300 in 24 months</div>
+<div class="card r"><div class="row"><b>₹3,000/mo · 100% debt</b></div><div class="row"><span class="big">₹1,20,316</span><span class="dn">−₹11,984</span></div><div class="lbl">Short of the target.</div></div>
+<div class="card a"><div class="row"><b>₹3,000/mo · 100% equity</b></div><div class="row"><span class="big">≈₹1,26,500</span><span class="dn">−₹5,800</span></div><div class="lbl">Still short, and a fall near the date could hit hard. Assumed 12%.</div></div>
+<div class="card g"><div class="row"><b>₹3,500/mo · 100% debt</b></div><div class="row"><span class="big">₹1,32,736</span><span class="up">+₹436</span></div><div class="lbl">On time with zero equity risk.</div></div>
+${say("Add ₹500 a month and the bike is yours on time without touching the stock market.")}
+<button class="btn" onclick="go('approve')">Review this change</button>`};
+
+S.approve={t:"Approve change",h:()=>`
+<div class="h">Suggested change</div>
+<div class="card g"><div class="big up" style="font-size:1.25em">SIP ₹3,000 → ₹3,500</div><div class="lbl">All in debt fund · equity stays 0%</div></div>
+<div class="card"><b>Why</b><div class="lbl" style="margin-top:.3em">The bike will cost ₹1,32,300. At ₹3,000 you reach ₹1,20,316.</div></div>
+<div class="card"><b>Trade-off</b><div class="lbl" style="margin-top:.3em">₹500 less spending money each month. No market risk.</div></div>
+<div class="chip">Guidance, not advice. Nothing moves until you approve.</div>
+<div class="btns"><button class="btn ghost" onclick="toast('Skipped. Plan unchanged.');go('home')">Skip</button><button class="btn" onclick="toast('Approved. SIP is ₹3,500 from next month.');go('home')">Approve</button></div>`};
+
+S.build={t:"Build the Bike",h:()=>`
+<div class="h">Your bike, piece by piece</div><div class="sub">Each saving adds a part. Month 9: 54% built.</div>
+<div class="card">${bike(54)}</div>
+<div class="card"><ul class="c"><li><span>Wheels</span><span class="up">Done</span></li><li><span>Frame</span><span class="up">Done</span></li><li><span>Chain and seat</span><span class="lbl">at 60%</span></li><li style="border:0"><span>Handlebar and mirrors</span><span class="lbl">at 80–95%</span></li></ul></div>
+${say("Two more SIPs and the seat goes on.")}`};
+
+S.floor={t:"Goal Floor",h:()=>`
+<div class="h">Lock the bike, keep the upside</div><div class="sub">Month 12. Markets are up and you’re ahead.</div>
+<div class="card g"><div class="lbl">Goal Floor</div><div class="big up">₹1,32,300 locked</div><div class="lbl">The full target sits in debt. A market fall can’t touch it.</div></div>
+<div class="card"><div class="row"><span>Surplus above the floor</span><b class="og">₹6,000</b></div><div class="lbl">Only this can go into Safe Explore.</div></div>
+<button class="btn" onclick="go('explore')">See Safe Explore</button>`};
+
+S.raid={t:"Raid Guard",h:()=>`
+<div class="h">Withdraw ₹15,000?</div>
+<div class="card r"><b class="dn">This pushes your bike back by 5 months</b><div class="lbl" style="margin-top:.3em">From March 2029 to August 2029.</div></div>
+<div class="lbl" style="margin:.4em 0">Other ways</div>
+<div class="card">Use your emergency fund instead</div><div class="card">Take ₹5,000 only · about 2 months later</div><div class="card" onclick="go('guide')" style="cursor:pointer">Talk to ${guide.name}</div>
+<div class="btns"><button class="btn ghost" onclick="toast('₹15,000 withdrawn. New date: Aug 2029.')">Withdraw</button><button class="btn" onclick="toast('Kept. Bike stays on March 2029.');go('home')">Keep it</button></div>`};
+
+S.explore={t:"Safe Explore",h:()=>`
+<div class="h">Try equity with only the extra</div><div class="sub">You’re ₹6,000 ahead. Worst case, you still hit the date.</div>
+<div class="card"><div class="row"><span>Equity sandbox</span><b>₹6,000</b></div><div class="lbl">About 4.6% of the vault</div><div class="bar"><b style="width:5%"></b></div></div>
+<div class="card a">Turns off on its own 6 months before the date.</div>
+<div class="card g">If it falls 30%, you lose ₹1,800 of surplus. The bike money is untouched.</div>
+<div class="btns"><button class="btn ghost" onclick="go('home')">Not now</button><button class="btn" onclick="toast('Safe Explore on: ₹6,000.')">Try it</button></div>`};
+
+S.tip={t:"Tip Check",h:()=>`
+<div class="h">Check a tip against your date</div>
+<div class="card">“Move everything to smallcap, 40% in a year” <div class="lbl">Pasted from a reel</div></div>
+<div class="card r"><b class="dn">Not for this goal</b><div class="lbl" style="margin-top:.3em">Your bike is 9 months away. A 15% fall would push it back by about 4 months.</div></div>
+<div class="card"><b>What the tip leaves out</b><div class="lbl" style="margin-top:.3em">Smallcap funds have fallen 30% or more within a year in the past.</div></div>
+<button class="btn" onclick="toast('Plan unchanged.');go('home')">Keep my plan</button>`};
+
+S.split={t:"Money-In Split",h:()=>`
+<div class="h">₹8,000 incentive received</div><div class="sub">Sales incentive · October</div>
+<div class="card g"><div class="row"><span>Bike vault · 20%</span><b>₹1,600</b></div></div>
+<div class="card"><div class="row"><span>Goa trip pool · 10%</span><b>₹800</b></div></div>
+<div class="card"><div class="row"><span>Spend · 70%</span><b>₹5,600</b></div></div>
+${say("Lean month next? The split drops to 5% on its own, and the date moves by days, not months.")}
+<button class="btn" onclick="toast('Split approved.')">Approve split</button>`};
+
+S.family={t:"Family Goal Pool",h:()=>`
+<div class="h">Goa trip</div><div class="sub">₹48,000 by Dec 2027 · 4 people</div>
+${[["Aarav",62],["Didi",80],["Rohan",40],["Mom",55]].map(m=>`<div class="card"><div class="row"><span>${m[0]}</span><span class="lbl">${m[1]}%</span></div><div class="bar"><b style="width:${m[1]}%"></b></div></div>`).join('')}
+<div class="card a">Each person’s money stays in their own account. The pool only shows progress.</div>
+<button class="btn" onclick="toast('Nudge sent to Rohan.')">Nudge Rohan</button>`};
+
+const scen=(t,head,read,change,told,acts)=>({t,h:()=>`<div class="h">${head}</div>
+<div class="card"><div class="lbl">Engine reads</div>${read}</div><div class="card"><div class="lbl">Allocation change</div>${change}</div>${say(told)}${acts}`});
+S.s_dip=scen("Market dip","Month 18 · markets fall 15%","6 months left. Equity is already 0 by rule.","None. Hold.","You’re on track. The fall doesn’t touch your bike money.",`<button class="btn" onclick="go('home')">OK</button>`);
+S.s_rally=scen("Market rally","Month 12 · markets up 25%","You’re ahead of the path (Safe Explore was on).","Goal Floor locks the gains into debt. Surplus may stay.","You’re ahead. Lock the bike amount now?",`<div class="btns"><button class="btn ghost" onclick="toast('Not locked.')">Later</button><button class="btn" onclick="toast('Gains locked into debt.');go('floor')">Lock gains</button></div>`);
+S.s_infl=scen("Inflation shock","Year 1 · bike price up 10%, not 5%","New target ₹1,38,600 (₹6,300 more).","Stay 100% debt. Add ₹525 a month for the last 12 months.","The bike now costs ₹6,300 more. Add ₹525 a month and you’re still on time.",`<div class="btns"><button class="btn ghost" onclick="toast('Date moves instead.')">Delay date</button><button class="btn" onclick="toast('+₹525/mo approved.')">Approve +₹525</button></div>`);
+S.s_rate=scen("Rate cut","Month 6 · RBI cuts repo by 0.5 pp","Debt returns fall about 0.5 pp for 18 months. Shortfall under ₹1,000 (team estimate).","Add about ₹50 a month, or hold.","Rates fell a little. Add ₹50 a month to stay exactly on time, or hold and be a few hundred short.",`<div class="btns"><button class="btn ghost" onclick="toast('Holding.')">Hold</button><button class="btn" onclick="toast('+₹50/mo approved.')">Add ₹50</button></div>`);
+S.s_job=scen("Job loss","Month 12 · no income for 2 months","₹7,000 of SIPs missed.","Pause the SIP. Catch up with ₹700 a month for 10 months.","Pausing is fine. Add ₹700 a month for 10 months when pay restarts. Withdrawals would show in Raid Guard.",`<div class="btns"><button class="btn ghost" onclick="go('raid')">See Raid Guard</button><button class="btn" onclick="toast('Paused. Catch-up plan set.')">Pause + catch up</button></div>`);
+
+S.wrapped={t:"Goal Wrapped",h:()=>`
+<div class="wrap"><div style="font-size:1.4em;font-weight:bold;color:#fff">Goal Wrapped</div><div style="color:#FFDD66;margin-top:.3em">Bike funded on time</div>
+<div class="badge">ON TIME</div><div style="color:#fff">24 months · 0 skipped SIPs</div><div style="color:#C9D2F0;font-size:.85em;margin-top:.3em">Rode out 1 dip without panic</div></div>
+<div class="card" style="margin-top:.8em"><div class="row"><span>Hide amounts on share card</span><b class="up">On</b></div></div>
+<div class="card">Next goal: laptop in 18 months?</div>
+<button class="btn" onclick="toast('Share card ready. Amounts hidden.')">Share card</button>`};
+
+S.finish={t:"Finish Line",h:()=>`
+<div class="h">March 2029 · you made it</div>
+<div class="card g"><div class="big up">₹1,32,736</div><div class="lbl">Target ₹1,32,300 · ₹436 to spare</div></div>
+<div class="card">${bike(100)}</div>
+<div class="card"><ul class="c"><li><span>Withdraw to your bank</span><b>₹1,32,736</b></li><li style="border:0"><span>Arrives in</span><b>1 working day</b></li></ul></div>
+<button class="btn" onclick="toast('Withdrawal started.');go('wrapped')">Withdraw and see Goal Wrapped</button>`};
+
+const tours=[
+["The AI that says no","No equity when time is short. It explains why.",[["guide","Aarav picks his Guide and names it."],["goal","He speaks his goal. The price on the date is worked out: ₹1,32,300."],["plan","Equity can’t close the gap safely, so the AI says no and suggests ₹500 more in debt."],["approve","He sees the reason and the trade-off, and approves with one tap."],["s_dip","Month 18 dip: equity is already 0, so the advice is to hold."],["s_rate","Month 6 rate cut: a small top-up, or hold."]]],
+["Goal Floor","Keep upside, lock the target amount in debt.",[["s_rally","Month 12 rally: Aarav is ahead of his path."],["floor","Goal Floor locks the full ₹1,32,300 in debt."],["s_infl","Inflation shock: the target rises to ₹1,38,600, so he adds ₹525 a month."],["finish","March 2029: the bike is funded on time."],["wrapped","Goal Wrapped: badge and a share card with amounts hidden."]]],
+["Raid Guard","Shows how many months a withdrawal costs.",[["home","Aarav’s vault at month 9."],["raid","He tries to take out ₹15,000. Raid Guard shows it costs 5 months."],["s_job","Job loss for 2 months: pause, then catch up with ₹700 a month."]]],
+["Safe Explore","Risk only the money you’re ahead by.",[["floor","The target is locked. Aarav is ₹6,000 ahead."],["explore","Only that ₹6,000 can try equity, and it switches off 6 months before the date."]]],
+["Tip Check","Test a finfluencer tip against your date.",[["tip","Aarav pastes a reel’s smallcap tip. It doesn’t fit a bike 9 months away."],["home","His plan stays as it was."]]],
+["Money-In Split","Saves a slice of any incentive or freelance pay.",[["split","An ₹8,000 sales incentive is split between the bike, a trip and spending."],["build","Every slice adds a part to his bike."]]],
+["Family Goal Pool","Shared goals like a trip; each person’s money stays theirs.",[["family","Aarav, his sister, a friend and his mom save for Goa together."],["wrapped","When the pool finishes, everyone gets a Goal Wrapped card."]]]];
+let T=null,st=0;
+const list=document.getElementById('list');
+const draw=()=>{list.innerHTML=tours.map((t,i)=>`<div class="f ${T===i?'on':''}" onclick="start(${i})"><span class="n">${i+1}</span><div><b>${t[0]}</b><br><span>${t[1]}</span></div></div>`).join('')+
+(T===null?`<p class="how" style="margin-top:14px">Pick a feature to walk through it on Aarav’s bike goal.</p>`:`<div class="walk"><div class="grp">${tours[T][0]} · step ${st+1} of ${tours[T][2].length}</div><p>${tours[T][2][st][1]}</p><div class="wb"><button onclick="step(-1)" ${st?'':'disabled'}>Back</button><button class="pri" onclick="step(1)">${st===tours[T][2].length-1?(T<6?'Next feature':'Start over'):'Next'}</button></div></div>`)};
+const start=i=>{T=i;st=0;hist=[];go(tours[i][2][0][0],false);draw()};
+const step=d=>{const n=st+d;if(n>=tours[T][2].length){start((T+1)%7);return}if(n<0)return;st=n;go(tours[T][2][st][0],false);draw()};
+draw();
+go('home',false);
+</script>
+</body>
+</html>
